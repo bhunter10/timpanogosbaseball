@@ -11,6 +11,10 @@ const displayOverrides = {
   }
 };
 
+export function getDisplayProduct(item) {
+  return { ...item, ...displayOverrides[item.id] };
+}
+
 // The public storefront embeds its catalog in Next.js Flight data. No private API is used.
 export function parseCatalog(html) {
   const chunks = [];
@@ -95,7 +99,7 @@ export function productCategory(product) {
   return 'more-gear';
 }
 
-export function renderCatalog(products, saved = false) {
+export function renderCatalog(products, saved = false, imageManifest = {}) {
   // Keep Team Nelson last while preserving the storefront order for other gear.
   const orderedProducts = products.filter(item => item.id !== 33793727)
     .concat(products.filter(item => item.id === 33793727));
@@ -108,9 +112,13 @@ export function renderCatalog(products, saved = false) {
   ].map(([id, label]) => ({ id, label, products: orderedProducts.filter(item => productCategory(item) === id) }))
     .filter(category => category.products.length);
   const renderCard = (item, index) => {
-    const product = { ...item, ...displayOverrides[item.id] };
+    const product = getDisplayProduct(item);
+    const cached = imageManifest[product.image];
+    const local = value => value.startsWith('/') ? (process.env.NEXT_PUBLIC_BASE_PATH || '') + value : value;
+    const image = cached ? (cached.variants.find(variant => variant.width >= 800) || cached.variants.at(-1)).src : product.image;
+    const responsive = cached ? ` srcset="${escapeHtml(cached.variants.map(variant => local(variant.src) + ' ' + variant.width + 'w').join(', '))}" sizes="(max-width: 915px) calc(100vw - 48px), 576px"` : '';
     return `<article class="shop-card" data-category="${productCategory(item)}">
-    <a class="shop-product-image" href="${escapeHtml(product.url)}"><img src="${escapeHtml(product.image.startsWith('/') ? (process.env.NEXT_PUBLIC_BASE_PATH || '') + product.image : product.image)}" alt="${escapeHtml(product.imageAlt || product.title)}" width="640" height="640" loading="${index === 0 ? 'eager' : 'lazy'}" ${index === 0 ? 'fetchpriority="high"' : ''} decoding="async" /></a>
+    <a class="shop-product-image" href="${escapeHtml(product.url)}"><img src="${escapeHtml(local(image))}"${responsive} alt="${escapeHtml(product.imageAlt || product.title)}" width="640" height="640" loading="${index < 2 ? 'eager' : 'lazy'}" ${index === 0 ? 'fetchpriority="high"' : ''} decoding="async" /></a>
     <div class="shop-product-copy">
     ${product.price === null ? '' : `<p class="shop-price">${escapeHtml(new Intl.NumberFormat('en-US', {style:'currency',currency:'USD'}).format(product.price / 100))}</p>`}
     ${product.colors ? `<p>${product.colors} colors</p>` : ''}

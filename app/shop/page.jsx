@@ -1,5 +1,6 @@
 import LegacyPage from '../components/LegacyPage';
 import savedCatalog from '../data/printify-catalog.json';
+import shopImages from '../data/shop-images.json';
 import { fetchCatalog, renderCatalog } from '../lib/printify-catalog.mjs';
 
 export const metadata = {
@@ -25,5 +26,5 @@ export default async function ShopPage() {
   } catch (error) {
     console.warn('Using saved Printify catalog:', error.message);
   }
-  return <LegacyPage sections={['shop']} catalogHtml={renderCatalog(products, saved)} />;
+  return <LegacyPage sections={['shop']} catalogHtml={renderCatalog(products, saved, shopImages)} />;
 }

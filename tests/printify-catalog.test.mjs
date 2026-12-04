@@ -62,3 +62,36 @@ test('groups every product once with category filters and keeps long sleeves sep
   assert.ok(!renderCatalog([items[0]]).includes('data-filter="hats"'));
   assert.ok(html.includes('data-filter="all" aria-pressed="true"'));
 });
+
+test('uses responsive local previews only for the exact cached image revision', () => {
+  const item = normalizeProduct(product);
+  const variants = [480, 800, 1200].map(width => ({src:`/images/shop/product-${width}.webp`, width, bytes:1000}));
+  const manifest = {[item.image]:{source:item.image,variants}};
+  const html = renderCatalog([item],false,manifest);
+  assert.ok(html.includes('src="/images/shop/product-800.webp"'));
+  assert.ok(html.includes('/images/shop/product-480.webp 480w'));
+  assert.ok(html.includes('loading="eager"'));
+  const updated = {...item,image:item.image+'?revision=new'};
+  const fallback = renderCatalog([updated],false,manifest);
+  assert.ok(fallback.includes(updated.image));
+  assert.ok(!fallback.includes('product-800.webp'));
+});
+
+test('prioritizes the first row and preserves deployment prefixes and product links', () => {
+  const items = [1,2,3].map(id => normalizeProduct({...product,id}));
+  const variants = [{src:'/images/shop/product-800.webp',width:800,bytes:1000}];
+  const manifest = {[items[0].image]:{source:items[0].image,variants}};
+  const previous = process.env.NEXT_PUBLIC_BASE_PATH;
+  process.env.NEXT_PUBLIC_BASE_PATH = '/timpanogosbaseball';
+  try {
+    const html = renderCatalog(items,false,manifest);
+    assert.equal((html.match(/loading="eager"/g)||[]).length,2);
+    assert.equal((html.match(/loading="lazy"/g)||[]).length,1);
+    assert.ok(html.includes('src="/timpanogosbaseball/images/shop/product-800.webp"'));
+    assert.ok(html.includes('/timpanogosbaseball/images/shop/product-800.webp 800w'));
+    assert.ok(html.includes(items[0].url));
+  } finally {
+    if (previous === undefined) delete process.env.NEXT_PUBLIC_BASE_PATH;
+    else process.env.NEXT_PUBLIC_BASE_PATH = previous;
+  }
+});

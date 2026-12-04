@@ -3165,3 +3165,82 @@ body.v2-reveals-ready .v2-filmstrip-band.v2-reveal:not(.v2-visible) .v2-filmstri
     object-position: right center;
   }
 }
+
+/* Program identity: a playable, sculptural baseball diamond. */
+.program-3d { position:relative; padding:110px 0 88px; background:#070d0a; color:#f4f7f1; scroll-margin-top:80px; }
+.program-3d::selection, .program-3d ::selection { background:#4ff701; color:#071006; }
+.program-3d-heading { display:flex; align-items:flex-end; justify-content:space-between; gap:40px; }
+.program-3d-heading h2 { margin:0; font-family:"Bebas Neue",sans-serif; font-weight:400; font-size:clamp(3.5rem,7vw,6rem); line-height:.96; letter-spacing:.01em; text-transform:uppercase; }
+.program-3d-heading h2 span { color:#4ff701; }
+.program-3d-heading > p { max-width:33ch; margin:0 0 6px; color:#b9c9be; font-size:1rem; line-height:1.8; }
+.program-3d-stage { position:relative; margin-top:32px; height:clamp(440px,55vw,700px); background:radial-gradient(ellipse at 50% 55%,#183023 0%,#0b1710 44%,#070d0a 75%); }
+.program-3d-canvas { position:absolute; inset:0; }
+.program-3d-canvas canvas { display:block; width:100%; height:100%; pointer-events:none; }
+.program-3d-loading { position:absolute; top:44%; left:10%; right:10%; text-align:center; color:#d5e0d7; background:#0b1710; padding:18px; z-index:1; }
+.program-3d-loading[hidden] { display:none; }
+.program-3d-tools { position:absolute; left:0; bottom:12px; display:flex; flex-wrap:wrap; gap:8px; }
+.program-3d-tools button { min-height:44px; border:1px solid #526356; border-radius:4px; padding:10px 16px; background:#0a160e; color:#f4f7f1; font:700 .8rem "Manrope",sans-serif; cursor:pointer; }
+.program-3d-tools button:first-child { background:#4ff701; border-color:#4ff701; color:#081006; }
+.program-3d-tools button:hover { background:#213e29; color:white; }
+.program-3d-tools button:first-child:hover { background:#95ff62; color:#081006; }
+.program-3d-tools button:disabled { opacity:.5; cursor:not-allowed; }
+.program-3d button:focus-visible { outline:3px solid #bcff9e; outline-offset:5px; }
+.program-3d-values { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:0; margin-top:30px; border-bottom:1px solid #334939; }
+.program-3d-values button { text-align:left; color:#b9c9be; border:0; border-bottom:2px solid transparent; background:transparent; padding:18px 12px 22px; cursor:pointer; }
+.program-3d-values button:first-child { padding-left:0; }
+.program-3d-values button span { display:block; font:500 .75rem "Manrope",sans-serif; margin-bottom:8px; }
+.program-3d-values button strong { display:block; color:inherit; font:400 clamp(1.3rem,2.6vw,2.25rem) "Bebas Neue",sans-serif; letter-spacing:.025em; }
+.program-3d-values button[aria-pressed="true"] { border-bottom-color:#4ff701; color:#4ff701; }
+.program-3d-values button:hover { color:#fff; }
+.program-3d-description { max-width:66ch; min-height:3.6em; color:#d0dbd3; line-height:1.8; font-size:1rem; margin:24px 0 0; }
+@media(max-width:700px) {
+  .program-3d { padding:72px 0 52px; }
+  .program-3d-heading { display:block; }
+  .program-3d-heading > p { margin:22px 0 0; max-width:42ch; }
+  .program-3d-stage { height:460px; margin-top:24px; }
+  .program-3d-tools { width:100%; justify-content:center; gap:6px; }
+  .program-3d-tools button { padding:10px 12px; font-size:.7rem; }
+  .program-3d-values { grid-template-columns:repeat(2,minmax(0,1fr)); margin-top:20px; }
+  .program-3d-values button { padding:15px 10px; }
+  .program-3d-values button:first-child { padding-left:10px; }
+  .program-3d-values button strong { font-size:1.7rem; }
+  .program-3d-description { font-size:.9rem; min-height:5.4em; }
+}
+
+
+/* Scroll through the program story; the fixed camera never captures gestures. */
+.program-3d[data-scroll-driven="true"] { min-height:250svh; padding:0; }
+.program-3d[data-scroll-driven="true"] .program-3d-sticky { position:sticky; top:84px; height:calc(100svh - 84px); display:flex; align-items:center; padding:16px 0; box-sizing:border-box; }
+.program-3d[data-scroll-driven="true"] .program-3d-sticky > .v2-shell { width:min(1180px, calc(100% - 48px)); display:grid; grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr); align-items:center; column-gap:24px; }
+.program-3d[data-scroll-driven="true"] .program-3d-heading { display:block; }
+.program-3d[data-scroll-driven="true"] .program-3d-heading > p { margin:22px 0 0; }
+.program-3d[data-scroll-driven="true"] .program-3d-heading h2 { font-size:clamp(2.8rem,4.5vw,4rem); }
+.program-3d[data-scroll-driven="true"] .program-3d-stage { height:59svh; max-height:520px; margin:0; }
+.program-3d[data-scroll-driven="true"] .program-3d-tools { display:none; }
+.program-3d[data-scroll-driven="true"] .program-3d-values { grid-column:1 / -1; margin-top:8px; }
+.program-3d[data-scroll-driven="true"] .program-3d-values button { padding-top:10px; padding-bottom:12px; }
+.program-3d[data-scroll-driven="true"] .program-3d-description { grid-column:1 / -1; margin-top:12px; min-height:3.6em; }
+@media(max-width:700px) {
+  .program-3d[data-scroll-driven="true"] { min-height:270svh; }
+  .program-3d[data-scroll-driven="true"] .program-3d-sticky > .v2-shell { display:block; }
+  .program-3d[data-scroll-driven="true"] .program-3d-heading h2 { font-size:2.6rem; }
+  .program-3d[data-scroll-driven="true"] .program-3d-heading > p { margin-top:12px; font-size:.85rem; line-height:1.5; }
+  .program-3d[data-scroll-driven="true"] .program-3d-stage { height:32svh; margin-top:8px; }
+  .program-3d[data-scroll-driven="true"] .program-3d-values button { padding:8px; }
+  .program-3d[data-scroll-driven="true"] .program-3d-values button span { margin-bottom:3px; }
+  .program-3d[data-scroll-driven="true"] .program-3d-values button strong { font-size:1.5rem; }
+  .program-3d[data-scroll-driven="true"] .program-3d-description { font-size:.8rem; line-height:1.6; min-height:4.8em; }
+}
+@media(max-height:740px) {
+  .program-3d[data-scroll-driven="true"] .program-3d-heading h2 { font-size:2.2rem; }
+  .program-3d[data-scroll-driven="true"] .program-3d-heading > p { display:none; }
+  .program-3d[data-scroll-driven="true"] .program-3d-stage { height:35svh; }
+  .program-3d[data-scroll-driven="true"] .program-3d-values { grid-template-columns:repeat(4,minmax(0,1fr)); }
+  .program-3d[data-scroll-driven="true"] .program-3d-values button span { font-size:.6rem; }
+  .program-3d[data-scroll-driven="true"] .program-3d-values button strong { font-size:1.1rem; }
+  .program-3d[data-scroll-driven="true"] .program-3d-description { font-size:.75rem; line-height:1.5; min-height:3em; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .program-3d[data-scroll-driven="true"] { min-height:0; padding:72px 0 52px; }
+  .program-3d[data-scroll-driven="true"] .program-3d-sticky { position:relative; top:auto; height:auto; }
+}

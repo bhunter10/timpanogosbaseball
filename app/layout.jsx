@@ -1,4 +1,4 @@
-import Script from 'next/script';
+import FirebaseScripts from './components/FirebaseScripts';
 
 export const metadata = {
   title: 'Timpanogos Baseball',
@@ -31,22 +31,7 @@ export default function RootLayout({ children }) {
         />
       </head>
       <body>
-        <Script
-          src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"
-          strategy="beforeInteractive"
-        />
-        <Script
-          src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"
-          strategy="beforeInteractive"
-        />
-        <Script
-          src="https://www.gstatic.com/firebasejs/9.23.0/firebase-storage-compat.js"
-          strategy="beforeInteractive"
-        />
-        <Script
-          src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"
-          strategy="beforeInteractive"
-        />
+        <FirebaseScripts />
         {children}
       </body>
     </html>

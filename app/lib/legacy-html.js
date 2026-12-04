@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { withBasePath } from './base-path';
+import homeImages from '../../public/data/home-images.json';
 
 const LEGACY_FILES = {
   'index.html': 'index.html',
@@ -62,7 +63,16 @@ export async function readLegacyPage(fileName, sectionKeys) {
 }
 
 function rewriteLegacyBody(body) {
-  const rewritten = body
+  const optimized = body.replace(/<img\b[^>]*>/gi, function(tag) {
+    const match = tag.match(/\bsrc="(?:\/)?images\/home\/([^"/]+\.jpg)"/);
+    const image = match && homeImages[match[1]];
+    if (!image) return tag;
+    const srcset = image.variants.map(variant => variant.src + ' ' + variant.width + 'w').join(', ');
+    const sizes = match[1].startsWith('apparel-') ? '100vw' : '(max-width: 700px) calc(100vw - 48px), (max-width: 1005px) 80vw, 600px';
+    // The JPG remains a fallback; dimensions, alt text, and lazy loading are preserved.
+    return '<picture><source type="image/webp" srcset="' + srcset + '" sizes="' + sizes + '">' + tag + '</picture>';
+  });
+  const rewritten = optimized
     .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '')
     .replace(/\b(src|href)="images\//g, '$1="/images/')
     .replace(/\b(src|href)="photos\//g, '$1="/photos/')

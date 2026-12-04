@@ -12,6 +12,13 @@ export default async function AdminLoginPage() {
 
   return (
     <>
+      <style>{`
+        html:has(.admin-v2-login-page), body:has(.admin-v2-login-page) {
+          background: #000;
+          color-scheme: dark;
+        }
+        body:has(.admin-v2-login-page) { margin: 0; color: #e6edf8; }
+      `}</style>
       <BodyClass className="admin-v2-login-body admin-v2-login-body--dark" />
       <link rel="stylesheet" href={withBasePath('/css/admin.css')} />
       <div dangerouslySetInnerHTML={{ __html: body }} />

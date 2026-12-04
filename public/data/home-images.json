@@ -1,0 +1,187 @@
+{
+  "apparel-three-models-banner.jpg": {
+    "originalBytes": 337288,
+    "variants": [
+      {
+        "src": "/images/home/optimized/apparel-three-models-banner-480.webp",
+        "width": 480,
+        "bytes": 16100
+      },
+      {
+        "src": "/images/home/optimized/apparel-three-models-banner-800.webp",
+        "width": 800,
+        "bytes": 31920
+      },
+      {
+        "src": "/images/home/optimized/apparel-three-models-banner-1200.webp",
+        "width": 1200,
+        "bytes": 54724
+      },
+      {
+        "src": "/images/home/optimized/apparel-three-models-banner-1774.webp",
+        "width": 1774,
+        "bytes": 89234
+      }
+    ]
+  },
+  "culture-dogpile.jpg": {
+    "originalBytes": 132781,
+    "variants": [
+      {
+        "src": "/images/home/optimized/culture-dogpile-480.webp",
+        "width": 480,
+        "bytes": 32262
+      },
+      {
+        "src": "/images/home/optimized/culture-dogpile-800.webp",
+        "width": 800,
+        "bytes": 66934
+      },
+      {
+        "src": "/images/home/optimized/culture-dogpile-1200.webp",
+        "width": 1200,
+        "bytes": 108000
+      }
+    ]
+  },
+  "state-champs.jpg": {
+    "originalBytes": 163241,
+    "variants": [
+      {
+        "src": "/images/home/optimized/state-champs-480.webp",
+        "width": 480,
+        "bytes": 44094
+      },
+      {
+        "src": "/images/home/optimized/state-champs-800.webp",
+        "width": 800,
+        "bytes": 87212
+      },
+      {
+        "src": "/images/home/optimized/state-champs-1200.webp",
+        "width": 1200,
+        "bytes": 141450
+      }
+    ]
+  },
+  "region-championship.jpg": {
+    "originalBytes": 201467,
+    "variants": [
+      {
+        "src": "/images/home/optimized/region-championship-480.webp",
+        "width": 480,
+        "bytes": 47526
+      },
+      {
+        "src": "/images/home/optimized/region-championship-800.webp",
+        "width": 800,
+        "bytes": 111136
+      },
+      {
+        "src": "/images/home/optimized/region-championship-1200.webp",
+        "width": 1200,
+        "bytes": 193388
+      }
+    ]
+  },
+  "coach-team-meeting.jpg": {
+    "originalBytes": 123317,
+    "variants": [
+      {
+        "src": "/images/home/optimized/coach-team-meeting-480.webp",
+        "width": 480,
+        "bytes": 30504
+      },
+      {
+        "src": "/images/home/optimized/coach-team-meeting-800.webp",
+        "width": 800,
+        "bytes": 60684
+      },
+      {
+        "src": "/images/home/optimized/coach-team-meeting-1200.webp",
+        "width": 1200,
+        "bytes": 100556
+      }
+    ]
+  },
+  "coach-bench-talk.jpg": {
+    "originalBytes": 63994,
+    "variants": [
+      {
+        "src": "/images/home/optimized/coach-bench-talk-480.webp",
+        "width": 480,
+        "bytes": 16838
+      },
+      {
+        "src": "/images/home/optimized/coach-bench-talk-800.webp",
+        "width": 800,
+        "bytes": 31262
+      },
+      {
+        "src": "/images/home/optimized/coach-bench-talk-1100.webp",
+        "width": 1100,
+        "bytes": 46244
+      }
+    ]
+  },
+  "coach-talk-wide.jpg": {
+    "originalBytes": 51038,
+    "variants": [
+      {
+        "src": "/images/home/optimized/coach-talk-wide-480.webp",
+        "width": 480,
+        "bytes": 12502
+      },
+      {
+        "src": "/images/home/optimized/coach-talk-wide-800.webp",
+        "width": 800,
+        "bytes": 23434
+      },
+      {
+        "src": "/images/home/optimized/coach-talk-wide-1100.webp",
+        "width": 1100,
+        "bytes": 35184
+      }
+    ]
+  },
+  "coach-dugout.jpg": {
+    "originalBytes": 103411,
+    "variants": [
+      {
+        "src": "/images/home/optimized/coach-dugout-480.webp",
+        "width": 480,
+        "bytes": 29436
+      },
+      {
+        "src": "/images/home/optimized/coach-dugout-800.webp",
+        "width": 800,
+        "bytes": 57872
+      },
+      {
+        "src": "/images/home/optimized/coach-dugout-1100.webp",
+        "width": 1100,
+        "bytes": 86296
+      }
+    ]
+  },
+  "coach-pitching-change.jpg": {
+    "originalBytes": 73997,
+    "variants": [
+      {
+        "src": "/images/home/optimized/coach-pitching-change-480.webp",
+        "width": 480,
+        "bytes": 22366
+      },
+      {
+        "src": "/images/home/optimized/coach-pitching-change-800.webp",
+        "width": 800,
+        "bytes": 43190
+      },
+      {
+        "src": "/images/home/optimized/coach-pitching-change-1000.webp",
+        "width": 1000,
+        "bytes": 55944
+      }
+    ]
+  }
+}

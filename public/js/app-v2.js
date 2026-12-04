@@ -4,6 +4,8 @@ var v2CachedOpponents = null;
 var v2CachedCarouselPhotos = null;
 var v2FilmstripRaf = 0;
 var v2HomeStoryRaf = 0;
+var v2HomeStoryElements = null;
+var v2HomeStrengthActiveIndex = -1;
 var v2CountdownTimer = null;
 var v2RegionTeams = ['Mountain View','Summit Academy','Uintah','Provo','Orem'];
 var v2ScheduleTeamLevels = [
@@ -572,6 +574,7 @@ function v2WireScheduleNavigation() {
 }
 
 function v2WireScheduleDataListener() {
+  if (!document.getElementById('schedule') && !document.getElementById('info') && !v2GetCountdownSection()) return;
   if (v2ScheduleDataListenerWired || typeof db === 'undefined' || !db.ref) return;
   v2ScheduleDataListenerWired = true;
 
@@ -598,6 +601,7 @@ function v2WireScheduleDataListener() {
 }
 
 function v2WireCarouselPhotoListener() {
+  if (!document.getElementById('v2Filmstrip')) return;
   if (v2CarouselPhotoListenerWired || typeof db === 'undefined' || !db.ref) return;
   v2CarouselPhotoListenerWired = true;
 
@@ -1557,6 +1561,8 @@ function v2RevealAllSections() {
 }
 
 function v2SetHomeStrengthActive(activeIndex) {
+  if (v2HomeStrengthActiveIndex === activeIndex) return;
+  v2HomeStrengthActiveIndex = activeIndex;
   var cards = Array.prototype.slice.call(document.querySelectorAll('[data-home-scroll-card]'));
   var photos = Array.prototype.slice.call(document.querySelectorAll('.v2-strengths-photo-stage [data-home-scroll-photo]'));
   if (!cards.length || !photos.length) return;
@@ -1570,29 +1576,39 @@ function v2SetHomeStrengthActive(activeIndex) {
 }
 
 function v2SyncHomeStorySections() {
-  var viewportHeight = window.innerHeight || document.documentElement.clientHeight || 1;
-  var cards = Array.prototype.slice.call(document.querySelectorAll('[data-home-scroll-card]'));
-
-  if (cards.length) {
-    var targetY = viewportHeight * .5;
-    var activeIndex = 0;
-
-    cards.forEach(function(card, index) {
-      var rect = card.getBoundingClientRect();
-      if (rect.bottom < 0 || rect.top > viewportHeight) return;
-      var center = rect.top + rect.height / 2;
-      if (center <= targetY) {
-        activeIndex = index;
-      }
-    });
-
-    v2SetHomeStrengthActive(activeIndex);
+  if (!v2HomeStoryElements) {
+    v2HomeStoryElements = {
+      strengths: document.querySelector('.v2-home-strengths'),
+      coaching: document.querySelector('.v2-home-coaching'),
+      cards: Array.prototype.slice.call(document.querySelectorAll('[data-home-scroll-card]')),
+      stack: Array.prototype.slice.call(document.querySelectorAll('[data-home-stack-photo]'))
+    };
   }
-
-  document.querySelectorAll('[data-home-stack-photo]').forEach(function(photo, index) {
+  var elements = v2HomeStoryElements;
+  var viewportHeight = window.innerHeight || document.documentElement.clientHeight || 1;
+  function inView(element) {
+    if (!element) return false;
+    var rect = element.getBoundingClientRect();
+    return rect.bottom > 0 && rect.top < viewportHeight;
+  }
+  var strengthsVisible = inView(elements.strengths);
+  var coachingVisible = inView(elements.coaching);
+  if (!strengthsVisible && !coachingVisible) return;
+  // Batch layout reads before class changes, and skip offscreen story modules.
+  var activeIndex = 0;
+  if (strengthsVisible) {
+    elements.cards.forEach(function(card, index) {
+      var rect = card.getBoundingClientRect();
+      if (rect.bottom >= 0 && rect.top <= viewportHeight && rect.top + rect.height / 2 <= viewportHeight * .5) activeIndex = index;
+    });
+  }
+  var stackStates = coachingVisible ? elements.stack.map(function(photo) {
     var rect = photo.getBoundingClientRect();
-    var threshold = viewportHeight * .5;
-    photo.classList.toggle('is-inview', rect.top < threshold && rect.bottom > 0);
+    return rect.top < viewportHeight * .5 && rect.bottom > 0;
+  }) : null;
+  if (strengthsVisible) v2SetHomeStrengthActive(activeIndex);
+  if (stackStates) elements.stack.forEach(function(photo, index) {
+    photo.classList.toggle('is-inview', stackStates[index]);
   });
 }
 
@@ -1742,7 +1758,7 @@ function v2Boot() {
 
 function v2Init() {
   v2SyncStaticScheduleHeaderFromUrl();
-  if (typeof fbGet !== 'function') {
+  if (document.getElementById('hero') || document.getElementById('shop') || typeof fbGet !== 'function') {
     v2Boot();
     return;
   }

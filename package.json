@@ -3,17 +3,21 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev --webpack",
     "build": "next build && node scripts/generate-schedule-ics.js",
     "build:pages": "node scripts/fetch-news.js && node scripts/fetch-opponents-maxpreps.js && next build && node scripts/generate-schedule-ics.js",
     "fetch-news": "node scripts/fetch-news.js",
     "fetch-opponents": "node scripts/fetch-opponents-maxpreps.js",
-    "start": "next start"
+    "start": "next start",
+    "optimize:shop-images": "node scripts/optimize-shop-images.mjs",
+    "prebuild": "npm run optimize:shop-images",
+    "prebuild:pages": "npm run optimize:shop-images"
   },
   "dependencies": {
     "next": "16.2.6",
     "react": "19.2.6",
-    "react-dom": "19.2.6"
+    "react-dom": "19.2.6",
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "eslint": "9.39.4",
