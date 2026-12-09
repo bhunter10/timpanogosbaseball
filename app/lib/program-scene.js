@@ -358,11 +358,45 @@ export function createProgramScene(host, { scrollDriven = true } = {}) {
     cachedScrollMetrics = null;
     syncScroll();
   });
+  function fitMobileCamera(width, height) {
+    camera.clearViewOffset();
+    camera.updateMatrixWorld();
+    const points = [];
+    for (let i = 0; i < 48; i++) {
+      const angle = i / 48 * Math.PI * 2;
+      points.push(new THREE.Vector3(Math.cos(angle) * 10.3, -.95, Math.sin(angle) * 10.3));
+    }
+    scoreboard.updateWorldMatrix(true, true);
+    for (const x of [-3.05, 3.05]) for (const y of [1.5, 4.15]) {
+      points.push(scoreboard.localToWorld(new THREE.Vector3(x, y, .2)));
+    }
+    // Keep the ball's arc and the highest fireworks inside the enlarged frame.
+    points.push(new THREE.Vector3(0, 7.2, -11));
+    let left = Infinity, right = -Infinity, bottom = Infinity, top = -Infinity;
+    points.forEach(point => {
+      point.applyMatrix4(camera.matrixWorldInverse);
+      const x = point.x / -point.z, y = point.y / -point.z;
+      left = Math.min(left, x); right = Math.max(right, x);
+      bottom = Math.min(bottom, y); top = Math.max(top, y);
+    });
+    const tangent = Math.max((right - left) / (2 * camera.aspect * .96), (top - bottom) / (2 * .94));
+    camera.fov = THREE.MathUtils.radToDeg(2 * Math.atan(tangent));
+    // Center the actual field bounds instead of wasting space above the scene.
+    camera.setViewOffset(width, height,
+      (left + right) / (2 * tangent * camera.aspect) * width / 2,
+      -(bottom + top) / (2 * tangent) * height / 2,
+      width, height);
+  }
   const resize = new ResizeObserver(() => {
     const { width, height } = host.getBoundingClientRect();
     if (!width || !height) return;
     renderer.setSize(width, height, false); camera.aspect = width / height;
-    camera.fov = scrollDriven ? (width < 600 ? 36 : 32) : (width < 600 ? 55 : 36); camera.updateProjectionMatrix();
+    if (window.matchMedia('(max-width: 700px)').matches) fitMobileCamera(width, height);
+    else {
+      camera.clearViewOffset();
+      camera.fov = scrollDriven ? 32 : 36;
+      camera.updateProjectionMatrix();
+    }
     cachedScrollMetrics = null;
     syncScroll();
     invalidate();
